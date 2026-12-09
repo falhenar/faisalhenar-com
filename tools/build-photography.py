@@ -66,6 +66,8 @@ ORIGIN = "https://faisalhenar.com"
 DATA = os.path.join(ROOT, "photography", "data")
 ROOM_URL = "/photography/"
 SHEETS_URL = ROOM_URL + "sheets/"
+# Where FH lives. Sheets from here get no trip divider on the contact sheets; every other country does.
+HOME_COUNTRY = "Suriname"
 EVERYTHING_URL = ROOM_URL + "everything/"
 ASSETS_URL = ROOM_URL + "room-assets/"
 PREVIEW_URL = ROOM_URL + "room/"          # where the room was previewed
@@ -688,7 +690,7 @@ def work_table(room):
 
 def wall_page(room, versions):
     description = ("Walks, contact sheets, and the photographs I'd pin on my own wall. "
-                   "Black-and-white and colour photographs from Paramaribo and Vietnam.")
+                   "Black-and-white and colour street photographs from Paramaribo and my travels.")
     card = """
           <div class="index-card"><span class="index-pin" aria-hidden="true"></span><p class="room-line">Two walls: one in black and white, one in colour. Each photograph was circled on a contact sheet first.</p></div>"""
     body = f"""
@@ -824,14 +826,17 @@ def sheet_days(room, sheet):
 
 
 def trip_dividers(room):
-    """{index of a sheet: divider markup} where the country changes and the new run holds two or more sheets."""
+    """{index of a sheet: divider markup} at the start of each run of sheets from one
+    country away from home (HOME_COUNTRY), wherever the run falls, the newest included.
+    Home is never labelled: Paramaribo is the room's ground, not a trip. A single sheet
+    from abroad carries its own title and gets no divider."""
     out, k = {}, 0
     sheets = room.sheets
     while k < len(sheets):
         country = sheet_country(room, sheets[k])
         end = k
         while end + 1 < len(sheets) and country and sheet_country(room, sheets[end + 1]) == country: end += 1
-        if country and k > 0 and end > k and sheet_country(room, sheets[k - 1]) != country:
+        if country and country != HOME_COUNTRY and end > k:
             days = sorted(d for s in sheets[k:end + 1] for d in sheet_days(room, s))
             months = sorted({d[:7] for d in days})
             names = [MONTHS[int(m[5:]) - 1] for m in months]
