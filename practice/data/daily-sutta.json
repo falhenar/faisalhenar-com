@@ -279,6 +279,28 @@
       "sutta_id": "dn26"
     },
     {
+      "id": "curator-fd3d75f7-3fd3-421d-a684-ba665e72d634",
+      "title": "Blessings",
+      "ref": "Snp 2.4",
+      "translator": "sujato",
+      "url": "https://suttacentral.net/snp2.4/en/sujato",
+      "text": "Though touched by worldly conditions, their mind does not tremble; sorrowless, stainless, secure: this is the highest blessing. Having completed these things, undefeated everywhere; everywhere they go in safety: this is their highest blessing.” ",
+      "origin": "curator",
+      "rotation": "in_rotation",
+      "sutta_id": "snp2.4",
+      "selection_id": "fd3d75f7-3fd3-421d-a684-ba665e72d634",
+      "segment_ids": [
+        "snp2.4:12.1",
+        "snp2.4:12.2",
+        "snp2.4:12.3",
+        "snp2.4:12.4",
+        "snp2.4:13.1",
+        "snp2.4:13.2",
+        "snp2.4:13.3",
+        "snp2.4:13.4"
+      ]
+    },
+    {
       "id": "sn12.46",
       "title": "A Certain Brahmin",
       "ref": "SN 12.46",
@@ -900,6 +922,28 @@
       ]
     },
     {
+      "id": "curator-3bd64235-478c-40af-87b2-c00828595699",
+      "title": "Blessings",
+      "ref": "Snp 2.4",
+      "translator": "sujato",
+      "url": "https://suttacentral.net/snp2.4/en/sujato",
+      "text": "Respect and placidity, contentment and gratitude, and timely listening to the teaching: this is the highest blessing. Patience, being easy to admonish, the sight of ascetics, and timely discussion of the teaching: this is the highest blessing. ",
+      "origin": "curator",
+      "rotation": "in_rotation",
+      "sutta_id": "snp2.4",
+      "selection_id": "3bd64235-478c-40af-87b2-c00828595699",
+      "segment_ids": [
+        "snp2.4:9.1",
+        "snp2.4:9.2",
+        "snp2.4:9.3",
+        "snp2.4:9.4",
+        "snp2.4:10.1",
+        "snp2.4:10.2",
+        "snp2.4:10.3",
+        "snp2.4:10.4"
+      ]
+    },
+    {
       "id": "dn3",
       "title": "With Ambaṭha",
       "ref": "DN 3",
@@ -1130,6 +1174,28 @@
       ]
     },
     {
+      "id": "curator-59dfccf5-a429-49a8-a814-ab4dac86e011",
+      "title": "Blessings",
+      "ref": "Snp 2.4",
+      "translator": "sujato",
+      "url": "https://suttacentral.net/snp2.4/en/sujato",
+      "text": "Education and a craft, discipline and training, and well-spoken speech: this is the highest blessing. Caring for mother and father, kindness to children and partners, and unstressful work: this is the highest blessing. ",
+      "origin": "curator",
+      "rotation": "in_rotation",
+      "sutta_id": "snp2.4",
+      "selection_id": "59dfccf5-a429-49a8-a814-ab4dac86e011",
+      "segment_ids": [
+        "snp2.4:5.1",
+        "snp2.4:5.2",
+        "snp2.4:5.3",
+        "snp2.4:5.4",
+        "snp2.4:6.1",
+        "snp2.4:6.2",
+        "snp2.4:6.3",
+        "snp2.4:6.4"
+      ]
+    },
+    {
       "id": "sn1.34",
       "title": "There Are None",
       "ref": "SN 1.34",
@@ -1258,6 +1324,28 @@
       "origin": "older",
       "rotation": "in_rotation",
       "sutta_id": "snp1.12"
+    },
+    {
+      "id": "curator-bfd74c24-d007-4cb8-89d2-9c693d6311bb",
+      "title": "Blessings",
+      "ref": "Snp 2.4",
+      "translator": "sujato",
+      "url": "https://suttacentral.net/snp2.4/en/sujato",
+      "text": "Giving and righteous conduct, kindness to relatives, blameless deeds: this is the highest blessing. Desisting and abstaining from evil, avoiding drinking liquor, diligence in good qualities: this is the highest blessing. ",
+      "origin": "curator",
+      "rotation": "in_rotation",
+      "sutta_id": "snp2.4",
+      "selection_id": "bfd74c24-d007-4cb8-89d2-9c693d6311bb",
+      "segment_ids": [
+        "snp2.4:7.1",
+        "snp2.4:7.2",
+        "snp2.4:7.3",
+        "snp2.4:7.4",
+        "snp2.4:8.1",
+        "snp2.4:8.2",
+        "snp2.4:8.3",
+        "snp2.4:8.4"
+      ]
     },
     {
       "id": "an10.1",
