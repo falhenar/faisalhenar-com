@@ -40,6 +40,8 @@
   if (!block || !linkEl || !textEl || !srcEl) return;
   var more = document.getElementById('nb-sutta-more');
   var tr = document.getElementById('nb-sutta-tr');
+  // Translators named in full at the foot of the page; any other is named beside the reference.
+  var TRANSLATORS = { 'sujato': 'Bhikkhu Sujato', 'sujato-walton': 'Bhikkhu Sujato and Jessica Walton' };
 
   function get(url) {
     return fetch(url, { cache: 'no-cache' }).then(function(r){
@@ -70,10 +72,11 @@
     textEl.innerHTML = lines.map(escapeHtml).join('<br>\n');
     linkEl.href = sutta.url;
     if (more) more.href = sutta.url;
-    if (tr && (!sutta.translator || sutta.translator === 'sujato')) tr.textContent = 'tr. Bhikkhu Sujato';
+    var known = TRANSLATORS[sutta.translator || 'sujato'];
+    if (tr && known) tr.textContent = 'tr. ' + known;
 
     var meta = sutta.ref || '';
-    if (sutta.translator && sutta.translator !== 'sujato') {
+    if (!known) {
       meta += (meta ? ' · trans. ' : 'trans. ') + sutta.translator;
     }
     srcEl.textContent = meta;

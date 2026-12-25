@@ -198,7 +198,7 @@ def structural(entry):
     parts = []
     if entry.get("label"):
         parts.append(esc(entry["label"]))
-    if entry.get("translator") and entry["translator"] != "sujato":
+    if entry.get("translator") and entry["translator"] not in TRANSLATORS:
         parts.append("trans. " + esc(entry["translator"]))
     return " &middot; ".join(parts)
 
@@ -212,7 +212,7 @@ def source_label(url):
 
 
 # How a translator key in a Reflection's details is named under the excerpt.
-TRANSLATORS = {"sujato": "Bhikkhu Sujato"}
+TRANSLATORS = {"sujato": "Bhikkhu Sujato", "sujato-walton": "Bhikkhu Sujato and Jessica Walton"}
 
 
 def excerpt_markup(entry, indent):
