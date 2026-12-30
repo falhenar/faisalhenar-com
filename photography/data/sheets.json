@@ -1,6 +1,36 @@
 {
  "sheets": [
   {
+   "id": "2026-11-25-mexico-2026-part-1",
+   "title": "Mexico 2026, part 1",
+   "line": "Cuernavaca, Mexico 2026, part 1",
+   "kind": "day",
+   "places": [],
+   "frames": [
+    "fh-0209",
+    "fh-0210",
+    "fh-0211",
+    "fh-0212",
+    "fh-0213",
+    "fh-0214",
+    "fh-0215",
+    "fh-0216",
+    "fh-0217",
+    "fh-0218",
+    "fh-0219",
+    "fh-0220",
+    "fh-0221",
+    "fh-0222",
+    "fh-0223",
+    "fh-0224"
+   ],
+   "circled": [
+    "fh-0210",
+    "fh-0211",
+    "fh-0214"
+   ]
+  },
+  {
    "id": "2026-11-22-22-november",
    "title": "Kong Ngie Tong Sang, 22 November",
    "line": "",
