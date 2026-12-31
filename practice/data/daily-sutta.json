@@ -24,6 +24,26 @@
       "sutta_id": "mn61"
     },
     {
+      "id": "curator-78c5938b-4c0e-4b36-8f63-a81bc3885d84",
+      "title": "1. Pairs",
+      "ref": "Dhp 2",
+      "translator": "sujato",
+      "url": "https://suttacentral.net/dhp1-20/en/sujato",
+      "text": "Intention is the leader of things; intention is first, they’re made by intention. If with pure intent you speak or act, happiness follows you like a shadow that never leaves. ",
+      "origin": "curator",
+      "rotation": "in_rotation",
+      "sutta_id": "dhp1-20",
+      "selection_id": "78c5938b-4c0e-4b36-8f63-a81bc3885d84",
+      "segment_ids": [
+        "dhp2:1",
+        "dhp2:2",
+        "dhp2:3",
+        "dhp2:4",
+        "dhp2:5",
+        "dhp2:6"
+      ]
+    },
+    {
       "id": "mn141",
       "title": "The Analysis of the Truths",
       "ref": "MN 141",
@@ -1345,6 +1365,28 @@
         "snp2.4:8.2",
         "snp2.4:8.3",
         "snp2.4:8.4"
+      ]
+    },
+    {
+      "id": "curator-3e07a225-9913-46fd-9da6-b6acf28a84cf",
+      "title": "1. Pairs",
+      "ref": "Dhp 5–6",
+      "translator": "sujato",
+      "url": "https://suttacentral.net/dhp1-20/en/sujato",
+      "text": "For never is hatred\nlaid to rest by hate,\nit’s laid to rest by love:\nthis is an ancient teaching.\n\nWhen others do not understand,\nlet us, who do understand this,\nrestrain ourselves in this regard;\nfor that is how conflicts are laid to rest.",
+      "origin": "curator",
+      "rotation": "in_rotation",
+      "sutta_id": "dhp1-20",
+      "selection_id": "3e07a225-9913-46fd-9da6-b6acf28a84cf",
+      "segment_ids": [
+        "dhp5:1",
+        "dhp5:2",
+        "dhp5:3",
+        "dhp5:4",
+        "dhp6:1",
+        "dhp6:2",
+        "dhp6:3",
+        "dhp6:4"
       ]
     },
     {
