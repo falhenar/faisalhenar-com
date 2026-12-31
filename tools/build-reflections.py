@@ -215,11 +215,20 @@ def source_label(url):
 TRANSLATORS = {"sujato": "Bhikkhu Sujato", "sujato-walton": "Bhikkhu Sujato and Jessica Walton"}
 
 
+def passage_lines(entry):
+    """The passage, a line to a line. Several Dhammapada verses keep a stanza
+    each, with the verse's number beside it (sitedata.verses)."""
+    stanzas = sitedata.verses(entry["excerpt"], clean_ref(entry))
+    if stanzas:
+        return "\n".join('<span class="nb-stanza"><span class="nb-stanza-n"><span class="visually-hidden">Verse </span>%d</span>%s</span>'
+                         % (number, "<br>\n".join(sitedata.escape(line) for line in lines)) for number, lines in stanzas)
+    return "<br>\n".join(sitedata.escape(line.strip()) for line in entry["excerpt"].split("\n") if line.strip())
+
+
 def excerpt_markup(entry, indent):
     if not entry.get("excerpt"):
         return ""
-    lines = [line.strip() for line in entry["excerpt"].split("\n") if line.strip()]
-    quote = '<blockquote class="reflections-excerpt">' + "<br>\n".join(lines) + "</blockquote>"
+    quote = '<blockquote class="reflections-excerpt">' + passage_lines(entry) + "</blockquote>"
     url = source_url(entry)
     if not url:
         block = quote
@@ -455,9 +464,8 @@ def page_markup(entry, previous, total, section, css_version, base_version, menu
     parts.append('    <h1 class="nb-ref-h1">' + esc(entry["title"]) + "</h1>")
     parts.append('    <div class="nb-ref-meta fade-in" style="--d: .7s">' + (sub + " &middot; " if sub else "") + fmt_date(entry["added"]) + "</div>")
     if entry.get("excerpt"):
-        lines = [line.strip() for line in entry["excerpt"].split("\n") if line.strip()]
         parts.append('    <figure class="nb-ref-passage fade-in" style="--d: .9s">')
-        parts.append('      <blockquote class="reflections-excerpt">' + "<br>\n".join(lines) + "</blockquote>")
+        parts.append('      <blockquote class="reflections-excerpt">' + passage_lines(entry) + "</blockquote>")
         credit = []
         if entry.get("translator"):
             credit.append("Translated by " + esc(TRANSLATORS.get(entry["translator"], entry["translator"])))

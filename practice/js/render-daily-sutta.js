@@ -20,6 +20,10 @@
   matching the pattern already used for reflection excerpts. The foot of
   the page gets the same link ("Read the whole sutta") and the translator.
 
+  Several Dhammapada verses shown together ("Dhp 5, 8") are stored with a
+  blank line between them. Each is shown as its own stanza with its verse
+  number beside it, read from the reference.
+
   If the data is missing or empty the whole block is removed, along with
   its foot, so the page never shows an empty frame.
 
@@ -68,8 +72,7 @@
     var idx = ((dayNum % pool.length) + pool.length) % pool.length;
 
     var sutta = pool[idx];
-    var lines = sutta.text.split('\n').map(function(line){ return line.trim(); }).filter(Boolean);
-    textEl.innerHTML = lines.map(escapeHtml).join('<br>\n');
+    textEl.innerHTML = passage(sutta);
     linkEl.href = sutta.url;
     if (more) more.href = sutta.url;
     var known = TRANSLATORS[sutta.translator || 'sujato'];
@@ -84,6 +87,37 @@
 
     linkReflection(sutta);
   }).catch(empty);
+
+  // --- the passage: a line to a line, a blank line between stanzas ---
+
+  function passage(sutta) {
+    var stanzas = sutta.text.trim().split(/\n\s*\n/).map(function(part){
+      return part.split('\n').map(function(line){ return escapeHtml(line.trim()); }).filter(Boolean).join('<br>\n');
+    });
+    if (stanzas.length === 1) return stanzas[0];
+    var numbers = verseNumbers(sutta.ref);
+    var numbered = numbers.length === stanzas.length;
+    return stanzas.map(function(html, i){
+      return '<span class="nb-stanza">' + (numbered ? '<span class="nb-stanza-n"><span class="visually-hidden">Verse </span>' +
+        numbers[i] + '</span>' : '') + html + '</span>';
+    }).join('\n');
+  }
+
+  // "Dhp 5–6, 8" -> [5, 6, 8]: the verses a Dhammapada reference names, or
+  // [] for any other reference. The same rule as verse_numbers in tools/sitedata.py.
+  function verseNumbers(ref) {
+    var range = '[0-9]+(?:\\s*[\u2013-]\\s*[0-9]+)?';
+    var match = new RegExp('^(?:from\\s+)?dhp\\s+(' + range + '(?:\\s*,\\s*' + range + ')*)(?:\\s*\\([^)]*\\))?$', 'i')
+      .exec(String(ref || '').trim());
+    var out = [];
+    var parts = match ? match[1].split(',') : [];
+    for (var i = 0; i < parts.length; i++) {
+      var ends = parts[i].match(/[0-9]+/g).map(Number), first = ends[0], last = ends[ends.length - 1];
+      if (first < 1 || last > 423 || last < first || (out.length && first <= out[out.length - 1])) return [];
+      for (var n = first; n <= last; n++) out.push(n);
+    }
+    return out;
+  }
 
   function escapeHtml(s) {
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

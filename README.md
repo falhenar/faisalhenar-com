@@ -158,7 +158,11 @@ Deleting a Reflection's file turns its page into a redirect to the room.
 `practice/data/daily-sutta.json`. One entry per sutta with `id`, `title`,
 `ref`, `translator`, `url`, `text`, `origin` (`older` or `curator`) and
 `rotation` (`in_rotation` or `resting`); entries from the Sati Sutta Curator
-also carry `selection_id`, `sutta_id` and `segment_ids`. The entry shown is
+also carry `selection_id`, `sutta_id` and `segment_ids`. Several Dhammapada
+verses shown together (`ref` "Dhp 5–6" or "Dhp 5, 8") have a blank line
+between them in `text`; each then shows as its own stanza with its verse
+number, here and in the `excerpt` of a Reflection. With a different number of
+stanzas than the reference names, no numbers are shown. The entry shown is
 chosen in the browser from the calendar date among those in rotation, so
 everyone sees the same one on a given day. When the day's sutta has a
 published Reflection, the block links to it, matched on `ref` through

@@ -459,6 +459,13 @@ main.nb-main:focus{ outline: none; }
 .verse-l:empty::before{ content: "\00a0"; }
 @media (max-width: 599px){ .verse{ margin-left: 0.8em; } }
 
+/* Dhammapada verses quoted together (December 2026): a stanza each, a blank
+   line between them, the verse's number in the margin. */
+.nb-stanza{ display: block; padding-left: 34px; }
+.nb-stanza + .nb-stanza{ margin-top: 1lh; }
+@supports not (margin-top: 1lh){ .nb-stanza + .nb-stanza{ margin-top: 1.65em; } }
+.nb-stanza-n{ display: inline-block; position: relative; width: 34px; margin-left: -34px; font-family: 'IBM Plex Mono', monospace; font-style: normal; font-size: 12px; line-height: 1; color: var(--moss); }
+
 /* ---------- Reflections: one notebook, newest first (October 2026) ---------- */
 
 /* The pen's nib slit, in the paper's colour; too fine to keep when small. */

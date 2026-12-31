@@ -195,6 +195,39 @@ def plain_text(body):
     return re.sub(r"\s+", " ", text).strip()
 
 
+# ---------- Dhammapada verses quoted together ----------
+
+# A passage of several Dhammapada verses names them in its reference ("Dhp 5–6",
+# "Dhp 5, 8") and has a blank line between its stanzas. The same rule is in
+# practice/js/render-daily-sutta.js; tools/tests/test_verses.py holds the two together.
+_RANGE = r"[0-9]+(?:\s*[\u2013-]\s*[0-9]+)?"
+DHP_REF = re.compile(r"^(?:from\s+)?dhp\s+(%s(?:\s*,\s*%s)*)(?:\s*\([^)]*\))?$" % (_RANGE, _RANGE), re.I)
+LAST_VERSE = 423
+
+
+def verse_numbers(ref):
+    """"Dhp 5–6, 8" -> [5, 6, 8]; [] when the reference is not a list of
+    Dhammapada verses in order."""
+    match = DHP_REF.match((ref or "").strip())
+    out = []
+    for part in match.group(1).split(",") if match else []:
+        ends = [int(n) for n in re.findall(r"[0-9]+", part)]
+        first, last = ends[0], ends[-1]
+        if first < 1 or last > LAST_VERSE or last < first or (out and first <= out[-1]):
+            return []
+        out.extend(range(first, last + 1))
+    return out
+
+
+def verses(text, ref):
+    """[(verse number, [lines])] for two or more Dhammapada verses, or [] for
+    any other passage. A number is given only when there is one stanza for each
+    verse the reference names, so a stanza never gets the wrong number."""
+    numbers = verse_numbers(ref)
+    stanzas = [[line.strip() for line in part.split("\n")] for part in paragraphs(text or "")]
+    return list(zip(numbers, stanzas)) if len(numbers) > 1 and len(numbers) == len(stanzas) else []
+
+
 # ---------- schemas ----------
 
 def schema_path(data_path):
